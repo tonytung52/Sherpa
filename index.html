@@ -1,0 +1,236 @@
+# Sherpa
+import base64
+
+def get_base64(image_path):
+    with open(image_path, "rb") as image_file:
+        encoded_string = base64.b64encode(image_file.read())
+        return f"data:image/png;base64,{encoded_string.decode('utf-8')}"
+
+# 將輸出複製起來，貼入 HTML 的 src 屬性中即可
+print("卡米海報 Base64 碼：\n", get_base64("kami_rita.png")[:100] + "...(此處省略幾萬字)...")
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聖母峰傳奇：雪巴男女英雄同日雙破世界紀錄</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #161f30;
+            --text-color: #f3f4f6;
+            --accent-gold: #f59e0b;
+            --accent-pink: #ec4899;
+            --muted-text: #9ca3af;
+        }
+        body {
+            font-family: 'PingFang TC', 'Microsoft JhengHei', 'Helvetica Neue', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+            background-image: radial-gradient(rgba(255,255,255,0.15) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            border-bottom: 1px solid #233554;
+            padding-bottom: 30px;
+        }
+        .adventure-news {
+            font-size: 0.9rem;
+            letter-spacing: 6px;
+            color: var(--muted-text);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        h1 {
+            font-size: 2.6rem;
+            color: var(--accent-gold);
+            margin: 15px 0;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+        .date-badge {
+            display: inline-block;
+            background-color: #1e293b;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            color: var(--text-color);
+            border: 1px solid #334155;
+            font-weight: bold;
+        }
+        .intro {
+            font-size: 1.15rem;
+            text-align: justify;
+            max-width: 800px;
+            margin: 0 auto 50px auto;
+            color: #e5e7eb;
+            background: linear-gradient(145deg, #111827, #1f2937);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            border-left: 5px solid var(--accent-gold);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            h1 { font-size: 2rem; }
+        }
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(245, 158, 11, 0.1);
+        }
+        .card.female:hover {
+            box-shadow: 0 20px 40px rgba(236, 72, 153, 0.1);
+        }
+        .img-container {
+            width: 100%;
+            height: 280px;
+            background-color: #1f2937;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .card-content {
+            padding: 30px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+        .badge-male {
+            background-color: rgba(245, 158, 11, 0.15);
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold);
+        }
+        .badge-female {
+            background-color: rgba(236, 72, 153, 0.15);
+            color: var(--accent-pink);
+            border: 1px solid var(--accent-pink);
+        }
+        h2 {
+            margin: 0 0 10px 0;
+            font-size: 1.7rem;
+            color: #ffffff;
+        }
+        .record-count {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+        }
+        .card-gold .counter { color: var(--accent-gold); font-size: 2.2rem; font-weight: 800; }
+        .card-pink .counter { color: var(--accent-pink); font-size: 2.2rem; font-weight: 800; }
+        
+        ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+        ul li {
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            color: #d1d5db;
+        }
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            padding-top: 30px;
+            border-top: 1px solid #233554;
+            color: var(--muted-text);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="adventure-news">ADVENTURE NEWS · 極限探險報導</div>
+            <h1>聖母峰再創兩項世界紀錄<br>雪巴男女英雄同日締造傳奇</h1>
+            <div class="date-badge">📅 紀錄日期：2026.05.17</div>
+        </header>
+
+        <section class="intro">
+            <strong>歷史性的一刻：</strong>2026年5月17日，尼泊爾雪巴族創下歷史性的雙料記錄！兩位傳奇登山家在同一個上午，分別從不同的路線出發並成功登頂高度 8,849 公尺的聖母峰。男女英雄同日打破世界紀錄，在人類極限登山史上前所未有，寫下了不朽的史詩篇章。
+        </section>
+
+        <div class="grid">
+            <div class="card">
+                <div class="img-container">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='280' viewBox='0 0 400 280'><rect width='100%' height='100%' fill='%231f2937'/><text x='50%21' y='50%21' dominant-baseline='middle' text-anchor='middle' fill='%239ca3af' font-family='sans-serif' font-size='14'>[請在此處貼上第一張照片的 Base64 字串]</text></svg>" alt="Kami Rita Sherpa">
+                </div>
+                <div class="card-content">
+                    <span class="badge badge-male">MALE RECORD</span>
+                    <h2>卡米·瑞塔·雪巴</h2>
+                    <div class="record-count card-gold">第 <span class="counter">32</span> 次登頂聖母峰</div>
+                    <ul>
+                        <li><strong>年齡：</strong>56 歲</li>
+                        <li><strong>登頂時間：</strong>2026年5月17日 上午 10:12</li>
+                        <li><strong>團隊：</strong>14 Peaks Expedition</li>
+                        <li><strong>歷史意義：</strong>刷新並推進由他自己保持的「人類登頂聖母峰次數最多」世界紀錄，三十年來持續稱霸世界之巔。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card female">
+                <div class="img-container">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='280' viewBox='0 0 400 280'><rect width='100%' height='100%' fill='%231f2937'/><text x='50%21' y='50%21' dominant-baseline='middle' text-anchor='middle' fill='%239ca3af' font-family='sans-serif' font-size='14'>[請在此處貼上第二張照片的 Base64 字串]</text></svg>" alt="Lhakpa Sherpa">
+                </div>
+                <div class="card-content">
+                    <span class="badge badge-female">FEMALE RECORD</span>
+                    <h2>拉帕·雪巴</h2>
+                    <div class="record-count card-pink">第 <span class="counter">11</span> 次登頂聖母峰</div>
+                    <ul>
+                        <li><strong>年齡：</strong>52 歲</li>
+                        <li><strong>登頂時間：</strong>2026年5月17日 上午 09:30 左右</li>
+                        <li><strong>路線紀錄：</strong>至今包含西藏北側路線 8 次、尼泊爾南側路線 3 次。</li>
+                        <li><strong>歷史意義：</strong>續寫並穩坐「全球女性登頂聖母峰次數最多」世界紀錄，同時也是首位成功登頂並安全下山返回的尼泊爾女性。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 EVEREST LEGENDS ALL RIGHTS RESERVED. HEIGHT: 8,849 M</p>
+        </footer>
+    </div>
+
+</body>
+</html>
